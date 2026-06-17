@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ИИ для библиотек — выбор темы встречи</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1f2733; --muted:#5b6878;
+    --line:#e2e8f0; --brand:#1f6feb; --brand-dark:#1657c0; --ok:#1a9e6b;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    padding:24px 14px 60px;
+  }
+  .wrap{max-width:720px;margin:0 auto}
+  header.intro{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 26px 22px;margin-bottom:18px;
+  }
+  header.intro h1{margin:0 0 6px;font-size:23px;line-height:1.25}
+  header.intro p{margin:8px 0 0;color:var(--muted);font-size:15px}
+  .badge{display:inline-block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--brand);font-weight:700;margin-bottom:10px}
+  form{display:flex;flex-direction:column;gap:16px}
+  .q{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;
+  }
+  .q legend, .q .label{
+    font-weight:650;font-size:16px;padding:0;margin:0 0 4px;border:0;display:block;
+  }
+  .q .hint{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+  .req{color:#d6336c;font-weight:700}
+  .opt{color:var(--muted);font-weight:500;font-size:13px}
+  .options{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+  .opt-row{
+    display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border:1px solid var(--line);
+    border-radius:10px;cursor:pointer;transition:border-color .12s,background .12s;
+  }
+  .opt-row:hover{border-color:#c3d2e6;background:#fafcff}
+  .opt-row input{margin-top:3px;width:18px;height:18px;accent-color:var(--brand);flex:none}
+  .opt-row span{flex:1}
+  .opt-row .num{color:var(--brand);font-weight:700;margin-right:2px}
+  .opt-row.checked{border-color:var(--brand);background:#eef4ff}
+  textarea,input[type=text]{
+    width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 13px;
+    font:inherit;color:inherit;background:#fff;resize:vertical;
+  }
+  textarea:focus,input[type=text]:focus{outline:none;border-color:var(--brand);
+    box-shadow:0 0 0 3px rgba(31,111,235,.12)}
+  textarea{min-height:84px}
+  .inline-other{margin-top:10px;display:none}
+  .inline-other.show{display:block}
+  .submit-bar{position:sticky;bottom:12px;margin-top:6px}
+  button.submit{
+    width:100%;background:var(--brand);color:#fff;border:0;border-radius:12px;
+    padding:16px;font-size:17px;font-weight:700;cursor:pointer;
+    box-shadow:0 6px 18px rgba(31,111,235,.28);transition:background .12s;
+  }
+  button.submit:hover{background:var(--brand-dark)}
+  button.submit:disabled{opacity:.6;cursor:default}
+  .status{margin-top:12px;text-align:center;font-size:14px;min-height:20px}
+  .status.err{color:#d6336c}
+  .done{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:40px 26px;text-align:center;display:none;
+  }
+  .done.show{display:block}
+  .done .check{font-size:46px;line-height:1;color:var(--ok)}
+  .done h2{margin:14px 0 6px}
+  .done p{color:var(--muted);margin:6px 0}
+  .done a.dl{display:inline-block;margin-top:14px;color:var(--brand);font-weight:600;
+    text-decoration:none;border:1px solid var(--line);padding:9px 16px;border-radius:10px}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:22px}
+  @media print{.submit-bar,header.intro p{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="intro">
+    <span class="badge">Букап · books-up.ru</span>
+    <h1>ИИ для библиотек: с чего начнём?</h1>
+    <p>Запускаем практический цикл встреч: 8 задач, которые можно решать с нейросетью
+       на бесплатном DeepSeek — за 0 рублей, без подписок. На каждой встрече разбираем
+       один инструмент и отдаём готовый мастер-промпт, который вы заберёте себе.</p>
+    <p><strong>Порядок встреч выберете вы.</strong> Отметьте тему, с которой хотите начать,
+       — её разберём первой. Это займёт меньше минуты.</p>
+  </header>
+
+  <form id="survey" autocomplete="off">
+
+    <!-- 1. Тема первой встречи (обязательно, один выбор) -->
+    <fieldset class="q">
+      <legend>1. С какого инструмента начнём? <span class="req">*</span></legend>
+      <p class="hint">Один вариант — тема первой встречи.</p>
+      <div class="options" data-single>
+        <label class="opt-row"><input type="radio" name="first_tool" value="1. Письма и объявления по голосовым" required><span><span class="num">1.</span> Письма и объявления по голосовым сообщениям</span></label>
+        <label class="opt-row"><input type="radio" name="first_tool" value="2. Продвижение ресурса на кафедру"><span><span class="num">2.</span> Продвижение ресурса на конкретную кафедру</span></label>
+        <label class="opt-row"><input type="radio" name="first_tool" value="3. Аннотации и подборки литературы"><span><span class="num">3.</span> Аннотации и тематические подборки литературы</span></label>
+        <label class="opt-row"><input type="radio" name="first_tool" value="4. Перевод и пересказ англоязычных книг"><span><span class="num">4.</span> Перевод и пересказ англоязычных книг</span></label>
+        <label class="opt-row"><input type="radio" name="first_tool" value="5. Расшифровка статистики использования"><span><span class="num">5.</span> Расшифровка статистики использования ресурсов</span></label>
+        <label class="opt-row"><input type="radio" name="first_tool" value="6. Спокойный ответ на претензию"><span><span class="num">6.</span> Спокойный ответ на претензию читателя</span></label>
+        <label class="opt-row"><input type="radio" name="first_tool" value="7. Викторины, памятки, обучение"><span><span class="num">7.</span> Викторины, памятки и сценарии обучения</span></label>
+        <label class="opt-row"><input type="radio" name="first_tool" value="8. Анонсы и посты (+прогноз реакции)"><span><span class="num">8.</span> Анонсы для сайта и соцсетей (+ прогноз реакции)</span></label>
+        <label class="opt-row"><input type="radio" name="first_tool" value="Другое" data-other="tool-other"><span>Другое — своя задача</span></label>
+      </div>
+      <div class="inline-other" id="tool-other">
+        <input type="text" name="first_tool_other" placeholder="Какую задачу хотите разобрать?">
+      </div>
+    </fieldset>
+
+    <!-- 2. Что ещё интересно (мульти) -->
+    <fieldset class="q">
+      <legend>2. Что ещё хотите разобрать в цикле?</legend>
+      <p class="hint">Можно выбрать несколько — поможет составить план следующих встреч.</p>
+      <div class="options">
+        <label class="opt-row"><input type="checkbox" name="also" value="Письма по голосовым"><span>Письма и объявления по голосовым</span></label>
+        <label class="opt-row"><input type="checkbox" name="also" value="Продвижение на кафедру"><span>Продвижение ресурса на кафедру</span></label>
+        <label class="opt-row"><input type="checkbox" name="also" value="Аннотации и подборки"><span>Аннотации и подборки литературы</span></label>
+        <label class="opt-row"><input type="checkbox" name="also" value="Перевод англоязычных книг"><span>Перевод и пересказ англоязычных книг</span></label>
+        <label class="opt-row"><input type="checkbox" name="also" value="Расшифровка статистики"><span>Расшифровка статистики использования</span></label>
+        <label class="opt-row"><input type="checkbox" name="also" value="Ответ на претензию"><span>Спокойный ответ на претензию</span></label>
+        <label class="opt-row"><input type="checkbox" name="also" value="Викторины и обучение"><span>Викторины, памятки и обучение</span></label>
+        <label class="opt-row"><input type="checkbox" name="also" value="Анонсы и посты"><span>Анонсы для сайта и соцсетей</span></label>
+      </div>
+    </fieldset>
+
+    <!-- 3. Своя боль (свободный текст) -->
+    <div class="q">
+      <label class="label" for="time_eater">3. Какая рутинная задача отнимает у вас больше всего времени? <span class="opt">— по желанию</span></label>
+      <p class="hint">Напишите своими словами — постараемся разобрать её на встрече.</p>
+      <textarea id="time_eater" name="time_eater"></textarea>
+    </div>
+
+    <!-- Контакты (по желанию) -->
+    <div class="q">
+      <label class="label" for="fio">Имя <span class="opt">— по желанию</span></label>
+      <p class="hint">Чтобы обратиться к вам по имени на встрече.</p>
+      <input type="text" id="fio" name="fio" placeholder="Как к вам обращаться">
+    </div>
+
+    <div class="q">
+      <label class="label" for="org">Вуз / библиотека <span class="opt">— по желанию</span></label>
+      <input type="text" id="org" name="org" placeholder="Например: Воронежский ГМУ им. Бурденко">
+    </div>
+
+    <div class="submit-bar">
+      <button type="submit" class="submit" id="submitBtn">Отправить голос</button>
+      <div class="status" id="status"></div>
+    </div>
+  </form>
+
+  <div class="done" id="done">
+    <div class="check">✓</div>
+    <h2>Спасибо за голос!</h2>
+    <p>Тема учтена. Дату и тему первой встречи сообщим в сообществе.</p>
+    <a href="#" class="dl" id="dlBackup" style="display:none">Скачать копию ответа</a>
+  </div>
+
+  <footer>Букап · цикл встреч «ИИ для библиотек» · ответы используем только для планирования встреч</footer>
+</div>
+
+<script>
+  // ====== НАСТРОЙКА: вставьте URL вашего Apps Script web app ======
+  const WEBHOOK_URL = "ВСТАВЬТЕ_URL_APPS_SCRIPT";
+  // ===============================================================
+
+  const form = document.getElementById('survey');
+  const statusEl = document.getElementById('status');
+  const submitBtn = document.getElementById('submitBtn');
+  const doneEl = document.getElementById('done');
+
+  // Подсветка выбранных вариантов + поведение "только один" для radio-групп
+  form.querySelectorAll('.opt-row input').forEach(inp => {
+    inp.addEventListener('change', () => {
+      if (inp.type === 'radio') {
+        inp.closest('.options').querySelectorAll('.opt-row').forEach(r => r.classList.remove('checked'));
+      }
+      inp.closest('.opt-row').classList.toggle('checked', inp.checked);
+      const otherId = inp.getAttribute('data-other');
+      if (otherId) document.getElementById(otherId).classList.toggle('show', inp.checked);
+    });
+  });
+
+  function collect() {
+    const fd = new FormData(form);
+    return {
+      submitted_at: new Date().toISOString(),
+      first_tool: fd.get('first_tool') === 'Другое'
+        ? ('Другое: ' + (fd.get('first_tool_other') || '').trim())
+        : (fd.get('first_tool') || ''),
+      also: fd.getAll('also').join('; '),
+      time_eater: (fd.get('time_eater') || '').trim(),
+      fio: (fd.get('fio') || '').trim(),
+      org: (fd.get('org') || '').trim()
+    };
+  }
+
+  function downloadBackup(data) {
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.getElementById('dlBackup');
+    const stamp = new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');
+    a.href = url;
+    a.download = 'opros-ii-biblioteki-' + stamp + '.json';
+    a.style.display = 'inline-block';
+  }
+
+  function showDone() {
+    form.style.display = 'none';
+    doneEl.classList.add('show');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = collect();
+    submitBtn.disabled = true;
+    statusEl.className = 'status';
+    statusEl.textContent = 'Отправляем…';
+
+    // Если webhook не настроен — сразу режим оффлайн (скачать копию)
+    if (!WEBHOOK_URL || WEBHOOK_URL.indexOf('ВСТАВЬТЕ') === 0) {
+      downloadBackup(data);
+      showDone();
+      return;
+    }
+
+    try {
+      // text/plain -> нет CORS preflight для Apps Script
+      await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {'Content-Type': 'text/plain;charset=utf-8'},
+        body: JSON.stringify(data)
+      });
+      showDone();
+    } catch (err) {
+      statusEl.className = 'status err';
+      statusEl.textContent = 'Не удалось отправить онлайн. Сохраните копию и пришлите её нам.';
+      downloadBackup(data);
+      showDone();
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
