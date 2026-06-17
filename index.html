@@ -130,23 +130,18 @@
       </div>
     </fieldset>
 
-    <!-- 3. Своя боль (свободный текст) -->
+    <!-- 3. Что ещё отнимает время (свободный текст) -->
     <div class="q">
-      <label class="label" for="time_eater">3. Какая рутинная задача отнимает у вас больше всего времени? <span class="opt">— по желанию</span></label>
-      <p class="hint">Напишите своими словами — постараемся разобрать её на встрече.</p>
+      <label class="label" for="time_eater">3. Что ещё отнимает у вас много времени? <span class="opt">— по желанию</span></label>
+      <p class="hint">Кроме перечисленного выше — напишите своими словами, постараемся разобрать на встрече.</p>
       <textarea id="time_eater" name="time_eater"></textarea>
     </div>
 
-    <!-- Контакты (по желанию) -->
+    <!-- Имя (по желанию) -->
     <div class="q">
       <label class="label" for="fio">Имя <span class="opt">— по желанию</span></label>
       <p class="hint">Чтобы обратиться к вам по имени на встрече.</p>
       <input type="text" id="fio" name="fio" placeholder="Как к вам обращаться">
-    </div>
-
-    <div class="q">
-      <label class="label" for="org">Вуз / библиотека <span class="opt">— по желанию</span></label>
-      <input type="text" id="org" name="org" placeholder="Например: Воронежский ГМУ им. Бурденко">
     </div>
 
     <div class="submit-bar">
@@ -167,7 +162,7 @@
 
 <script>
   // ====== НАСТРОЙКА: вставьте URL вашего Apps Script web app ======
-  const WEBHOOK_URL = "ВСТАВЬТЕ_URL_APPS_SCRIPT";
+  const WEBHOOK_URL = "https://functions.yandexcloud.net/d4ed52puhg6aa7oubs76";
   // ===============================================================
 
   const form = document.getElementById('survey');
@@ -196,8 +191,7 @@
         : (fd.get('first_tool') || ''),
       also: fd.getAll('also').join('; '),
       time_eater: (fd.get('time_eater') || '').trim(),
-      fio: (fd.get('fio') || '').trim(),
-      org: (fd.get('org') || '').trim()
+      fio: (fd.get('fio') || '').trim()
     };
   }
 
